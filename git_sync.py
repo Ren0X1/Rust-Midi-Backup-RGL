@@ -5,6 +5,9 @@ Hace todo el ciclo: init si hace falta, add, changelog, commit, tag y push.
 El tag dispara el workflow que publica el ZIP como release.
 """
 import os, sys, subprocess, datetime, re
+from rust_lang import Lang
+
+L = Lang()
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REMOTE = 'https://github.com/Ren0X1/Rust-Midi-Backup-RGL.git'
@@ -36,7 +39,7 @@ def have_git():
 
 def ensure_repo():
     if not os.path.isdir(os.path.join(ROOT, '.git')):
-        print('  Inicializando repositorio git...')
+        print(L('g_init'))
         run(['git', 'init'], check=True)
         run(['git', 'symbolic-ref', 'HEAD', 'refs/heads/' + BRANCH])
     # los MIDI son binarios: git no debe tocarlos nunca
@@ -53,7 +56,7 @@ def ensure_remote():
         run(['git', 'remote', 'add', 'origin', REMOTE], check=True)
         return
     if out != REMOTE:
-        print('  Actualizando la URL de origin...')
+        print(L('g_remote'))
         run(['git', 'remote', 'set-url', 'origin', REMOTE])
 
 
@@ -132,24 +135,23 @@ def write_changelog(version, add, mod, dele, total):
 
 def main():
     line()
-    print('  SUBIR LA CARPETA INSTRUMENTS A GITHUB')
+    print('  ' + L('g_title'))
     line()
-    print('\n  Repositorio: %s' % REMOTE)
-    print('  Carpeta    : %s\n' % ROOT)
+    print(L('g_repo', REMOTE))
+    print(L('g_folder', ROOT))
 
     if not have_git():
-        print('  No se encuentra Git.')
-        print('  Instalalo desde https://git-scm.com/download/win y vuelve a probar.')
+        print(L('g_nogit'))
         return 1
 
     ensure_repo()
     ensure_remote()
     ensure_identity()
 
-    print('  Revisando cambios...')
+    print(L('g_checking'))
     rc, _ = run(['git', 'add', '-A'])
     if rc != 0:
-        print('  ERROR al preparar los ficheros.')
+        print(L('g_adderr'))
         return 1
 
     add, mod, dele = stats()
@@ -159,30 +161,30 @@ def main():
     first = rc_head != 0
 
     if nstaged == 0 and not first:
-        print('\n  No hay cambios que subir. Todo esta ya sincronizado.')
+        print(L('g_nochanges'))
         return 0
 
     total = count_files()
     version = next_version()
 
-    print('\n  Version   : %s' % version)
-    print('  Ficheros  : %d nuevos, %d modificados, %d borrados' % (add, mod, dele))
-    print('  Total     : %d ficheros reproducibles' % total)
+    print(L('g_version', version))
+    print(L('g_files', add, mod, dele))
+    print(L('g_total', total))
     if first:
-        print('\n  Es la PRIMERA subida a este repositorio.')
+        print(L('g_first'))
     try:
-        ok = input('\n  Subir ahora? (S/N): ').strip().lower()
+        ok = input(L('g_ask'))
     except (EOFError, KeyboardInterrupt):
         return 1
-    if ok != 's':
-        print('\n  Cancelado. No se ha subido nada.')
+    if not L.yes(ok):
+        print(L('g_cancel'))
         return 0
 
     write_changelog(version, add, mod, dele, total)
     run(['git', 'add', '-A', 'CHANGELOG.md'])
 
     msg = '%s: +%d ~%d -%d (%d files)' % (version, add, mod, dele, total)
-    print('\n  Creando commit...')
+    print(L('g_commit'))
     rc, out = run(['git', 'commit', '-m', msg])
     if rc != 0 and 'nothing to commit' not in out:
         print(out)
@@ -191,19 +193,16 @@ def main():
     run(['git', 'branch', '-M', BRANCH])
     run(['git', 'tag', '-a', version, '-m', msg])
 
-    print('  Subiendo a GitHub (no cierres la ventana)...')
+    print(L('g_pushing'))
     rc, out = run(['git', 'push', '-u', 'origin', BRANCH], capture=True)
     print(out)
     if rc != 0:
-        print('\n  ERROR al subir.')
-        print('  Si pide usuario/contrasena usa un Personal Access Token,')
-        print('  o instala GitHub CLI y ejecuta:  gh auth login')
+        print(L('g_pusherr'))
         return 1
 
     rc, out = run(['git', 'push', 'origin', version])
     print(out)
-    print('\n  Listo. Version %s publicada.' % version)
-    print('  El workflow de GitHub creara el ZIP de la release automaticamente.')
+    print(L('g_done', version))
     return 0
 
 

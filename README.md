@@ -42,6 +42,7 @@
 | `simplificar_midi.py` | 🛠️ The MIDI simplifier engine |
 | `rust_explorer.py` | 🛠️ The browser engine |
 | `git_sync.py` | 🛠️ The versioning / upload engine |
+| `rust_lang.py` | 🌍 English / Spanish strings for the whole toolkit |
 
 > ⚠️ The large third-party instrument packs (`Piano (Main folder)`, `Drums`, `Guitar`, …) are **intentionally excluded** from this repository — roughly 90.000 files and 2 GB. They live in `.gitignore`.
 
@@ -70,23 +71,29 @@ Some files are automatic audio-to-MIDI transcriptions with **50+ note attacks pe
 ## 🧭 The browser — `RustMidi.bat`
 
 Double click it. You get a menu to move around the whole `instruments` tree.
+`Simplificados` and `Legacy` are always pinned to the top of the list, ahead of
+the big third-party packs.
+
+🌍 The first time it runs it asks for a language — **English or Español** — and
+remembers it. Press `I` at any time to change it; the upload tool follows the
+same choice.
 
 ```
 ============================================================
   RUST - INSTRUMENTOS      instruments\
 ============================================================
 
-   [1]  > Legacy
-   [2]  > Piano (Main folder)
-   [3]  > Simplificados
+   [1]  > Simplificados
+   [2]  > Legacy
+   [3]  > Piano (Main folder)
    [4]    CHANGELOG.md
    [5]    README.md
 
-  ---- pagina 1 de 1   (14 elementos) ----
+  ---- pagina 1 de 1   (16 elementos) ----
 
-  [numero] abrir     [V] volver atras    [S] pag. siguiente
-  [A] pag. anterior  [F] buscar          [T] simplificar .mid de aqui
-  [B] backup al Escritorio               [G] subir a GitHub
+  [numero] abrir          [V] volver atras         [S] pag. siguiente
+  [A] pag. anterior       [F] buscar               [T] simplificar .mid de aqui
+  [B] backup al Escritorio[G] subir a GitHub       [I] idioma: Espanol
   [Q] salir
 ```
 
@@ -99,6 +106,7 @@ Double click it. You get a menu to move around the whole `instruments` tree.
 | `T` | 🎯 Simplify every `.mid` in the current folder |
 | `B` | 💾 Full backup of `instruments` to your Desktop |
 | `G` | ☁️ Upload the current state to GitHub |
+| `I` | 🌍 Switch language — **English / Español** |
 | `Q` | 🚪 Quit |
 
 ### 📄 When you open a file

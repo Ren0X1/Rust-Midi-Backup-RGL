@@ -20,3 +20,6 @@ instruments_backup_*/
 *.log
 Thumbs.db
 desktop.ini
+
+# Preferencia local de idioma
+.rustmidi_lang
