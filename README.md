@@ -76,12 +76,13 @@ Double click it. You get a menu to move around the whole `instruments` tree.
   RUST - INSTRUMENTOS      instruments\
 ============================================================
 
-   [1]  > Piano (Main folder)
-   [2]  > Simplificados
-   [3]    asereje.mid                    [MIDI]
-   [4]    despacito.mid                  [MIDI]
+   [1]  > Legacy
+   [2]  > Piano (Main folder)
+   [3]  > Simplificados
+   [4]    CHANGELOG.md
+   [5]    README.md
 
-  ---- pagina 1 de 3   (44 elementos) ----
+  ---- pagina 1 de 1   (14 elementos) ----
 
   [numero] abrir     [V] volver atras    [S] pag. siguiente
   [A] pag. anterior  [F] buscar          [T] simplificar .mid de aqui
