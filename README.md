@@ -1,6 +1,6 @@
-# 🎹 Rust MIDI Backup — RGL
+# 🎹 RNX Instruments Tool — Rust MIDI Backup
 
-> A curated backup of MIDI tracks for the **instruments** folder in [Rust](https://rust.facepunch.com/), plus a small toolkit to browse them, simplify them, and keep everything versioned on GitHub.
+> A curated backup of MIDI tracks for the **instruments** folder in [Rust](https://rust.facepunch.com/), plus a neon terminal toolkit to browse them with the arrow keys, simplify them for a single instrument, and keep everything versioned on GitHub.
 
 ![Platform](https://img.shields.io/badge/platform-Windows-blue)
 ![Requires](https://img.shields.io/badge/requires-Python%203.8%2B-brightgreen)
@@ -24,10 +24,12 @@
 > 💡 If the file name has spaces, wrap it in quotes:
 > `instruments.playrecording "hotel california"`
 >
-> ⚠️ Tracks live in `Simplificados/` and `Legacy/`. If Rust cannot find a track
-> from a subfolder, copy that single file into the **root** of `instruments`
-> and play it by its plain name. The browser's option `2` copies the command
-> with the subfolder path so you can try that first.
+> 📁 Subfolders use **forward slashes**:
+> `instruments.playrecording "Simplificados/asereje"`
+>
+> ⚠️ Tracks live in `Simplificados/` and `Legacy/`. If Rust cannot find one from
+> a subfolder, copy that file into the **root** of `instruments` and play it by
+> its plain name. The browser copies both forms so you can try the path first.
 
 ---
 
@@ -37,12 +39,13 @@
 |---|---|
 | `Simplificados/` | 🎯 Single-instrument versions — one note at a time, melody only |
 | `Legacy/` | 🗄️ The original files: full arrangements (`.mid`) and in-game recordings (`.rec`) |
-| `RustMidi.bat` | 🧭 File browser + toolkit (double click) |
+| `RustMidi.bat` | 🧭 **RNX Instruments Tool** — the browser (double click) |
 | `Subir_cambios.bat` | ☁️ Two-click upload of the current state to GitHub |
 | `simplificar_midi.py` | 🛠️ The MIDI simplifier engine |
 | `rust_explorer.py` | 🛠️ The browser engine |
 | `git_sync.py` | 🛠️ The versioning / upload engine |
 | `rust_lang.py` | 🌍 English / Spanish strings for the whole toolkit |
+| `rust_ui.py` | 🎨 Neon palette, arrow-key input and banner rendering |
 
 > ⚠️ The large third-party instrument packs (`Piano (Main folder)`, `Drums`, `Guitar`, …) are **intentionally excluded** from this repository — roughly 90.000 files and 2 GB. They live in `.gitignore`.
 
@@ -70,55 +73,64 @@ Some files are automatic audio-to-MIDI transcriptions with **50+ note attacks pe
 
 ## 🧭 The browser — `RustMidi.bat`
 
-Double click it. You get a menu to move around the whole `instruments` tree.
-`Simplificados` and `Legacy` are always pinned to the top of the list, ahead of
-the big third-party packs.
-
-🌍 The first time it runs it asks for a language — **English or Español** — and
-remembers it. Press `I` at any time to change it; the upload tool follows the
-same choice.
+Double click it. A neon terminal UI opens and you move around with the **arrow
+keys** — no typing numbers.
 
 ```
-============================================================
-  RUST - INSTRUMENTOS      instruments\
-============================================================
+  ==========================================================================
+  |  ____  _   _ __  __
+  | |  _ \| \ | |\ \/ /   INSTRUMENTS TOOL
+  | | |_) |  \| | \  /    v1.0   ::   RNX SYSTEMS
+  | |  _ <| |\  | /  \
+  | |_| \_\_| \_|/_/\_\
+  ==========================================================================
+   PATH instruments  DIRS 8  TRACKS 0  LANG ES
+  ==========================================================================
 
-   [1]  > Simplificados
-   [2]  > Legacy
-   [3]  > Piano (Main folder)
-   [4]    CHANGELOG.md
-   [5]    README.md
+    > Simplificados/                                CARPETA
+      Legacy/                                       CARPETA
+      Piano (Main folder)/                          CARPETA
 
-  ---- pagina 1 de 1   (16 elementos) ----
+  ==========================================================================
+  [F] buscar  [T] simplificar  [B] backup  [G] github  [I] idioma
+  ==========================================================================
 
-  [numero] abrir          [V] volver atras         [S] pag. siguiente
-  [A] pag. anterior       [F] buscar               [T] simplificar .mid de aqui
-  [B] backup al Escritorio[G] subir a GitHub       [I] idioma: Espanol
-  [Q] salir
+    FLECHAS moverse   ENTER abrir   IZQUIERDA volver   ESC salir
 ```
+
+The selected row is highlighted in magenta. `Simplificados` and `Legacy` are
+always pinned to the top, ahead of the big third-party packs, and loose files
+in the root (scripts, docs) are hidden — only folders and playable tracks show.
 
 | Key | Action |
 |---|---|
-| `number` | 📂 Open a folder / 📄 open a file |
-| `V` | ↩️ Go back one folder |
-| `S` / `A` | ⏭️ / ⏮️ Next / previous page |
+| ↑ ↓ | 🔼 Move through the list |
+| → / `ENTER` | 📂 Enter a folder / 📄 open a track |
+| ← / `Backspace` | ↩️ Go back (keeps your place in the parent folder) |
+| `PgUp` `PgDn` `Home` `End` | ⏩ Jump around long lists |
 | `F` | 🔎 Search by name across the whole tree |
 | `T` | 🎯 Simplify every `.mid` in the current folder |
 | `B` | 💾 Full backup of `instruments` to your Desktop |
 | `G` | ☁️ Upload the current state to GitHub |
 | `I` | 🌍 Switch language — **English / Español** |
-| `Q` | 🚪 Quit |
+| `ESC` / `Q` | 🚪 Quit |
 
-### 📄 When you open a file
+🌍 The first run asks for a language and remembers it; the upload tool follows
+the same choice.
 
-| Option | `.mid` | `.rec` |
+### 📄 When you open a track
+
+The file view shows folder, size and type, the ready-to-paste Rust command, and
+an arrow-navigable action list:
+
+| Action | `.mid` | `.rec` |
 |---|:---:|:---:|
-| 1 · Copy `instruments.playrecording …` to the clipboard | ✅ | ✅ |
-| 2 · Copy it with the subfolder path | ✅ | ✅ |
-| 3 · Simplify | ✅ | ❌ |
-| 4 · Delete | ✅ | ✅ |
+| 📋 Copy `instruments.playrecording …` | ✅ | ✅ |
+| 📋 Copy it with the subfolder path | ✅ | ✅ |
+| 🎯 Simplify | ✅ | ❌ marked `N/A` |
+| 🗑️ Delete | ✅ | ✅ |
 
-The command is quoted automatically when the name contains spaces or lives in a subfolder.
+Names with spaces are quoted automatically, and subfolders use `/`.
 
 ---
 
@@ -177,7 +189,8 @@ Pure Python, no dependencies — the MIDI parser and writer are built in.
 |---|---|
 | 🐍 *"No se encuentra Python"* | Install [Python](https://www.python.org/downloads/) and tick **Add Python to PATH** |
 | 🌱 *"No se encuentra Git"* | Install [Git for Windows](https://git-scm.com/download/win) |
-| 🔇 Rust does not find the track | Move the file to the **root** of `instruments`, or use option 2 to copy the path |
+| 🔇 Rust does not find the track | Move the file to the **root** of `instruments`, or copy the command with the `/` path |
+| 🎨 Colours show as `←[38;5;51m` | Very old console; run it from Windows Terminal or PowerShell |
 | 🎼 A simplified track sounds off | Its source is probably an audio transcription — open an issue with the file name |
 
 ---

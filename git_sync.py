@@ -6,6 +6,8 @@ El tag dispara el workflow que publica el ZIP como release.
 """
 import os, sys, subprocess, datetime, re
 from rust_lang import Lang
+import rust_ui as UI
+from rust_ui import C_CYAN, C_GREEN, C_YELLOW, C_RED, C_GREY, C_RESET, C_MAGENTA
 
 L = Lang()
 
@@ -27,7 +29,7 @@ def run(args, capture=True, check=False):
 
 
 def line(ch='='):
-    print(ch * 64)
+    UI.rule(C_MAGENTA if ch == '=' else C_GREY)
 
 
 def have_git():
@@ -134,9 +136,9 @@ def write_changelog(version, add, mod, dele, total):
 
 
 def main():
-    line()
-    print('  ' + L('g_title'))
-    line()
+    UI.enable_ansi()
+    UI.cls()
+    UI.banner(L('app_title'), 'RNX SYSTEMS', C_MAGENTA + L('g_title') + C_RESET)
     print(L('g_repo', REMOTE))
     print(L('g_folder', ROOT))
 

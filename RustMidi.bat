@@ -1,7 +1,8 @@
 @echo off
 setlocal
+mode con: cols=90 lines=42 >nul 2>&1
 chcp 65001 >nul 2>&1
-title Rust - Explorador de instrumentos
+title RNX Instruments Tool
 
 set "HERE=%~dp0"
 set "PY="

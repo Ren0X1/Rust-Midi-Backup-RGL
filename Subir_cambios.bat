@@ -1,7 +1,7 @@
 @echo off
 setlocal
 chcp 65001 >nul 2>&1
-title Subir cambios a GitHub
+title RNX Instruments Tool - GitHub
 
 set "HERE=%~dp0"
 set "PY="
