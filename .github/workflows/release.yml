@@ -1,0 +1,84 @@
+name: 📦 Build release ZIP
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version tag to publish (e.g. v2026.08.31)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    name: Package and publish
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+
+      - name: 🏷️ Resolve version
+        id: ver
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "value=${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 🗜️ Build ZIP
+        id: zip
+        run: |
+          VERSION="${{ steps.ver.outputs.value }}"
+          NAME="Rust-Midi-Backup-RGL-${VERSION}.zip"
+          zip -r -q "../${NAME}" . \
+            -x '.git/*' '.github/*' '.gitignore' '.gitattributes'
+          mv "../${NAME}" .
+          echo "name=${NAME}" >> "$GITHUB_OUTPUT"
+          echo "### 📦 Package built" >> "$GITHUB_STEP_SUMMARY"
+          echo "- File: \`${NAME}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Size: $(du -h "${NAME}" | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- MIDI files: $(find . -name '*.mid' -not -path './.git/*' | wc -l)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 📝 Build release notes
+        run: |
+          VERSION="${{ steps.ver.outputs.value }}"
+          {
+            echo "## 🎹 Rust MIDI Backup — ${VERSION}"
+            echo ""
+            echo "Drop the contents of the ZIP into your Rust \`instruments\` folder:"
+            echo ""
+            echo '```'
+            echo 'Steam\steamapps\common\Rust\instruments'
+            echo '```'
+            echo ""
+            echo "Then play any track in game with:"
+            echo ""
+            echo '```'
+            echo 'instruments.playrecording <name>'
+            echo '```'
+            echo ""
+            echo "### 📊 Contents"
+            echo "- 🎵 \`*.mid\` in root: $(find . -maxdepth 1 -name '*.mid' | wc -l)"
+            echo "- 🎯 \`Simplificados/\`: $(find ./Simplificados -name '*.mid' 2>/dev/null | wc -l) single-instrument versions"
+            echo ""
+            echo "### 📜 Changelog"
+            echo ""
+            awk '/^## /{n++} n==1' CHANGELOG.md 2>/dev/null || echo "_See CHANGELOG.md_"
+          } > RELEASE_NOTES.md
+
+      - name: 🚀 Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${{ steps.ver.outputs.value }}"
+          gh release create "${VERSION}" "${{ steps.zip.outputs.name }}" \
+            --title "🎹 ${VERSION}" \
+            --notes-file RELEASE_NOTES.md \
+            || gh release upload "${VERSION}" "${{ steps.zip.outputs.name }}" --clobber

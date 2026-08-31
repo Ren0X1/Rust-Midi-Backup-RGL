@@ -1,0 +1,12 @@
+# Never touch line endings: MIDI and REC are binary.
+* -text
+
+*.mid  binary
+*.midi binary
+*.rec  binary
+
+# Text files that should stay text
+*.md   text eol=lf
+*.py   text eol=lf
+*.yml  text eol=lf
+*.bat  text eol=crlf

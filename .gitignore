@@ -1,0 +1,21 @@
+# ---------------------------------------------------------------
+#  Rust MIDI Backup - ignore rules
+# ---------------------------------------------------------------
+
+# Instrument packs are NOT backed up here: they are third-party packs
+# kept elsewhere, and they weigh ~2 GB / 90.000 files.
+# Ignore every top-level folder, then allow back the ones we do want.
+/*/
+!/Simplificados/
+!/.github/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Local backups / temp
+instruments_backup_*/
+*.tmp
+*.log
+Thumbs.db
+desktop.ini
