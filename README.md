@@ -23,6 +23,11 @@
 
 > 💡 If the file name has spaces, wrap it in quotes:
 > `instruments.playrecording "hotel california"`
+>
+> ⚠️ Tracks live in `Simplificados/` and `Legacy/`. If Rust cannot find a track
+> from a subfolder, copy that single file into the **root** of `instruments`
+> and play it by its plain name. The browser's option `2` copies the command
+> with the subfolder path so you can try that first.
 
 ---
 
@@ -30,9 +35,8 @@
 
 | Folder / file | What it is |
 |---|---|
-| `*.mid` (root) | 🎵 The original tracks, full arrangements |
 | `Simplificados/` | 🎯 Single-instrument versions — one note at a time, melody only |
-| `*.rec` | 🎤 In-game recordings |
+| `Legacy/` | 🗄️ The original files: full arrangements (`.mid`) and in-game recordings (`.rec`) |
 | `RustMidi.bat` | 🧭 File browser + toolkit (double click) |
 | `Subir_cambios.bat` | ☁️ Two-click upload of the current state to GitHub |
 | `simplificar_midi.py` | 🛠️ The MIDI simplifier engine |

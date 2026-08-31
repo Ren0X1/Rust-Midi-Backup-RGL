@@ -65,8 +65,8 @@ jobs:
             echo '```'
             echo ""
             echo "### 📊 Contents"
-            echo "- 🎵 \`*.mid\` in root: $(find . -maxdepth 1 -name '*.mid' | wc -l)"
             echo "- 🎯 \`Simplificados/\`: $(find ./Simplificados -name '*.mid' 2>/dev/null | wc -l) single-instrument versions"
+            echo "- 🗄️ \`Legacy/\`: $(find ./Legacy -type f 2>/dev/null | wc -l) original files"
             echo ""
             echo "### 📜 Changelog"
             echo ""
