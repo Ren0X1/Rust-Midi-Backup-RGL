@@ -33,6 +33,40 @@
 
 ---
 
+## ⚙️ Requirements
+
+**There are no pip packages to install.** Everything is written against the
+Python standard library — the MIDI parser and writer are built from scratch in
+`simplificar_midi.py`, so there is no `requirements.txt` and nothing to
+`pip install`.
+
+You only need two programs on the machine:
+
+| Program | Needed for | Check |
+|---|---|---|
+| 🐍 **Python 3.8+** | the browser and the simplifier | `python --version` |
+| 🌱 **Git** | only for uploading to GitHub | `git --version` |
+
+### 📦 One-line install (Windows 10/11)
+
+Open **PowerShell** and paste:
+
+```powershell
+winget install -e --id Python.Python.3.13; winget install -e --id Git.Git
+```
+
+Then **close and reopen** the terminal so the new `PATH` is picked up.
+
+> 💡 `winget` ships with Windows 11 and with Windows 10 21H2+. If it is missing,
+> install *App Installer* from the Microsoft Store, or grab the installers by
+> hand from [python.org](https://www.python.org/downloads/) (tick **Add Python
+> to PATH**) and [git-scm.com](https://git-scm.com/download/win).
+
+If you only want to play the tracks and never upload anything, Python alone is
+enough — you can skip Git.
+
+---
+
 ## 📁 What is in here
 
 | Folder / file | What it is |
