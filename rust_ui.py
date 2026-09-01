@@ -21,8 +21,13 @@ C_DIM     = ESC + '[38;5;245m'
 C_WHITE   = ESC + '[38;5;255m'
 C_RESET   = ESC + '[0m'
 C_BOLD    = ESC + '[1m'
-HL        = ESC + '[1;30;48;5;201m'   # negro sobre magenta
-HL_CYAN   = ESC + '[1;30;48;5;51m'    # negro sobre cyan
+# --- resaltado de la fila seleccionada ---------------------------------
+# Nada de '1;30': el atributo bold convierte el negro en gris claro en
+# Windows Terminal y el texto de la fila seleccionada se vuelve ilegible
+# sobre el fondo neon.  Aqui el color de texto va explicito en 256.
+C_BLACK   = ESC + '[38;5;16m'
+HL        = ESC + '[38;5;16;48;5;201m'   # negro sobre magenta
+HL_CYAN   = ESC + '[38;5;16;48;5;51m'    # negro sobre cyan
 
 WIDTH = 74
 VERSION = '1.0'
@@ -163,12 +168,17 @@ def field(label, value, vcolor=C_WHITE):
     return C_GREY + label + ' ' + vcolor + str(value) + C_RESET
 
 
-def item(text, selected, tag='', tagcolor=C_GREEN, width=46):
-    """Una fila de la lista; resaltada si selected."""
+def item(text, selected, tag='', tagcolor=C_GREEN, width=46, hl=HL):
+    """Una fila de la lista; resaltada si selected.
+
+    En la fila activa el texto va en negro sobre el fondo neon, para que
+    se lea bien; la etiqueta queda fuera de la banda, en su color de
+    siempre pero en negrita para que acompanie al resaltado.
+    """
     text = text if len(text) <= width else text[:width - 1] + '~'
     if selected:
-        print('   ' + HL + ' > ' + text.ljust(width) + ' ' + C_RESET
-              + '  ' + tagcolor + tag + C_RESET)
+        print('   ' + hl + ' > ' + text.ljust(width) + ' ' + C_RESET
+              + '  ' + C_BOLD + tagcolor + tag + C_RESET)
     else:
         print('   ' + C_GREY + '   ' + C_WHITE + text.ljust(width)
               + ' ' + C_RESET + '  ' + C_GREY + tag + C_RESET)
