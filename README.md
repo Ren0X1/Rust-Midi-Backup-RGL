@@ -2,10 +2,7 @@
 
 > A curated backup of MIDI tracks for the **instruments** folder in [Rust](https://rust.facepunch.com/), plus a neon terminal toolkit to browse them with the arrow keys, simplify them for a single instrument, and keep everything versioned on GitHub.
 
-![Platform](https://img.shields.io/badge/platform-Windows-blue)
-![Requires](https://img.shields.io/badge/requires-Python%203.8%2B-brightgreen)
-![Game](https://img.shields.io/badge/game-Rust-red)
-![License](https://img.shields.io/badge/license-personal%20backup-lightgrey)
+![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white) ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4?style=flat-square&logo=windows&logoColor=white) ![Rust](https://img.shields.io/badge/Rust-instruments-CD412B?style=flat-square&logo=steam&logoColor=white) ![MIDI](https://img.shields.io/badge/MIDI-pure%20Python-8A2BE2?style=flat-square&logo=midi&logoColor=white) ![Git](https://img.shields.io/badge/Git-auto%20sync-F05032?style=flat-square&logo=git&logoColor=white) ![License](https://img.shields.io/badge/license-personal%20backup-lightgrey?style=flat-square)
 
 ---
 
